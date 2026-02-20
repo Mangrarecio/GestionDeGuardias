@@ -28,6 +28,17 @@ st.set_page_config(
     layout="wide"
 )
 
+# Ocultar menú de Streamlit y elementos innecesarios
+hide_streamlit_style = """
+    <style>
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+    .stDeployButton {display:none;}
+    </style>
+    """
+st.markdown(hide_streamlit_style, unsafe_allow_html=True)
+
 # Directorios y archivos
 DATA_DIR = Path("data")
 DATA_DIR.mkdir(exist_ok=True)
